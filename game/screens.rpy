@@ -8,6 +8,14 @@ init offset = -1
 ################################################################################
 ## Styles
 ################################################################################
+
+
+transform buttonScale: #Can name it whatever you like
+    on hover:
+        linear 0.05 zoom 1.1 #linear is speed, zoom is how far you want it to zoom in/out
+
+    on idle:
+        linear 0.1 zoom 1.0 
 style flour_buttons:
     activate_sound ("audio/SFX/FlourHit.mp3")
 style default:
@@ -414,16 +422,17 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
+    
     ## This ensures that any other menu screen is replaced.
     tag menu
     
     add gui.main_menu_background
+   
     image "GUI/Logo.png":
         xpos 1000
         anchor (0.5, 0.0)
-
-
+   
+    
     
     
     ## This empty frame darkens the main menu.
@@ -442,29 +451,29 @@ screen main_menu():
 
         if main_menu:
 
-            textbutton _("Start"):
+            textbutton _("Start") at buttonScale:
                 activate_sound ("audio/Lighter.mp3")
                 action Start()
 
         else:
 
-            textbutton _("History"): 
+            textbutton _("History") at buttonScale: 
                 activate_sound ("audio/ClickSound.mp3")
                 hover_sound ("audio/HoverSound.mp3")
                 action ShowMenu("history")
 
-            textbutton _("Save"):
+            textbutton _("Save") at buttonScale:
                 activate_sound ("audio/ClickSound.mp3")
                 hover_sound ("audio/HoverSound.mp3")
                 action ShowMenu("save")
 
-        textbutton _("Load"):
+        textbutton _("Load") at buttonScale:
             activate_sound ("audio/ClickSound.mp3")
             hover_sound ("audio/HoverSound.mp3")
             
             action ShowMenu("load")
 
-        textbutton _("Preferences"):
+        textbutton _("Preferences") at buttonScale:
             activate_sound ("audio/ClickSound.mp3")
             hover_sound ("audio/HoverSound.mp3")
             action ShowMenu("preferences")
@@ -477,7 +486,7 @@ screen main_menu():
 
             textbutton _("Main Menu") action MainMenu()
 
-        textbutton _("About"):
+        textbutton _("About") at buttonScale:
             activate_sound ("audio/ClickSound.mp3")
             hover_sound ("audio/HoverSound.mp3")
             action ShowMenu("about")
@@ -485,7 +494,7 @@ screen main_menu():
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help"):
+            textbutton _("Help") at buttonScale:
                 activate_sound ("audio/ClickSound.mp3")
                 hover_sound ("audio/HoverSound.mp3")
                 action ShowMenu("help")
@@ -494,7 +503,7 @@ screen main_menu():
 
             ## The quit button is banned on iOS and unnecessary on Android and
             ## Web.
-            textbutton _("Quit"):
+            textbutton _("Quit") at buttonScale:
                 activate_sound ("audio/ClickSound.mp3")
                 hover_sound ("audio/HoverSound.mp3")
                 action Quit(confirm=not main_menu)
@@ -513,7 +522,10 @@ screen main_menu():
 
             text "[config.version]":
                 style "main_menu_version"
-
+    add "firefly_background_example"
+    add "firefly_midground_example"
+    add "firefly_foreground_example"
+   
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox

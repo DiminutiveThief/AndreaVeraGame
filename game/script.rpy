@@ -233,7 +233,9 @@ label start:
             jump demo
     label demo:
         play sound  "WaterDripHotel.mp3" loop
+        show firefly_foreground_example
         "..."
+        
         "..."
     
         call screen bathroomintro
@@ -502,9 +504,17 @@ label start:
             "It doesn't make it past the shrapnel coating my throat."
             "I bring the hammer down."
             play sound "MeatSound.mp3"
+           
+            window hide
+            show black
+            
+            pause 1.0
+            window show dissolve
             "It does its job without protest."
+            hide custom_blood onlayer vfx with Dissolve(2.0)
             play sound "WaterDripHotel.mp3" loop
             "It's harder than crushing down carapace and easier than impacting particularly sinewy muscle."
+            show black at wave
             "There isn't any resistance. Bone and tissue and grey matter all yield, clinging eagerly to the head of the hammer with a wet crunch."
             "I linger there, my weapon resting in the mass of flesh."
             "I don't want to pull it out."
@@ -524,7 +534,12 @@ label start:
             "I don't know what it wants me to do from here or how things work now."
             "The answer comes quickly."
             "For a moment I ignite."
+            
             scene andreaprologuecg
+           
+            
+            show glowing_campfire_example:
+                yalign 1.0 yoffset -150 xanchor 0.0 xpos 270 crop (0.0, 0.0, 1.0, 1.0) xysize(800, 700) alpha 0.7
             "From the palm up and outward, veins are made kindling, and blood into fuel."
             "It should hurt. If there were any justice in the world it should fry my nerves."
             unknown "Not enough."
@@ -541,6 +556,10 @@ label start:
             play sound "FireNoise.mp3" loop
             
             "I grab the body's arm. I don't know if it's Burn enacting its will or just intuition."
+            show expression CreateFlutterParticles(kind="fire_sparks_example",
+            xysize=(config.screen_width, 1920), amount=700, particle_size=1920, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000), mask_borders=(0, 150)) with Dissolve(0.8):
+                yalign 0.5
+                crop (0.0, 0.0, 1.0, 1.0)
             "It catches instantly. The heat is searing and I brace against pain that never comes."
             "Orange and red tear a warpath through goosebumped skin."
             "It crumbles into chalky black. The flesh comes next, then muscle."
@@ -943,7 +962,9 @@ label after_car:
     "When we walk in, the lady behind the desk looks as beleaguered as we both must feel."
     "If she's surprised to see people check in so late, it's concealed beneathed hooded lids and patchy eyeshadow."
     "We pay for our room-fifty dollars-which Vera cites as robbery under her breath."
-    scene hotel_2
+    scene hotel_2:
+        matrixcolor BrightnessMatrix(-0.05) * TintMatrix ("#7C8587")
+    
     "A cursory sweep of it shows no cockroaches-at least none big enough to notice, which is good enough for me."
     show andrea body neutral at right
     vl "You think Sloane cares about when we come in?"
@@ -961,7 +982,9 @@ label after_car:
     hide vera
     "I think I hear her say something after that, but I'm out before I fully process it."
     "..."
-    scene bluehotelplain
+    scene black  with Dissolve(0.4)
+    pause 0.4
+    scene bluehotelplain with Dissolve(0.4)
     play sound "audio/morningambience.mp3"loop
     "Morning comes suddenly."
     "My body wakes up before I do."
@@ -3433,7 +3456,7 @@ label wake_vera:
      
 
     label hit_tail:
-        show screen combat2
+        show screen combat2 with hpunch
         $ something_selected = False
         $ arwselected = False
         $ flour = False
@@ -3485,7 +3508,7 @@ label wake_vera:
 
     label attacked:
         play sound "audio/SFX/HitDamage.mp3"
-       
+        show vfx_sword_slash with hpunch
         "The thing rears up, raking its claws across your chest."
         
       

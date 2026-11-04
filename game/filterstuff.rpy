@@ -35,4 +35,26 @@ transform sprite_jump:
     # Moves up smoothly over 0.15 seconds
     easein 0.15 yoffset -35  
     # Falls back down smoothly over 0.15 seconds
-    easeout 0.15 yoffset 0   
+    easeout 0.15 yoffset 0  
+define blood_fade = ImageDissolve("images/VFX/blood_splatter_teset.png", 2, ramplen=12, timewarp=9)
+define blood_fade2 = ImageDissolve("images/VFX/blood_splatter_teset2.png", 4, ramplen=14, timewarp=9)
+define blood_fade3 = ImageDissolve("images/VFX/blood_splatter_teset3.png", 4, ramplen=16, timewarp=9)
+define blood_combo= ComposeTransition(blood_fade, blood_fade2, blood_fade3)
+image custom_blood = "images/VFX/bloodcustom.png"
+transform splat_on:
+    alpha 0.0
+    zoom 1.2
+    easein 0.4 alpha 1.0 zoom 1.0 # Quickly burst onto screen
+transform wave:
+    blur 1
+    pause 0.3
+    blur 2
+    pause 0.3
+    blur 3
+    pause 0.3
+    blur 2
+    pause 0.3
+    blur 1
+    pause 0.3
+
+    repeat 

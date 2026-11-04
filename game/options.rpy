@@ -63,7 +63,7 @@ define config.has_voice = True
 ## game, until it is stopped or another file is played.
 
 define config.main_menu_music = "MenuTheme.mp3"
-define config.layers = [ 'master', 'transient', 'screens', 'overlay' ]
+define config.layers = [ 'master', 'transient', 'screens', 'overlay', 'vfx' ]
 
 ## Transitions #################################################################
 ##
