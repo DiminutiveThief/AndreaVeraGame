@@ -5,13 +5,13 @@
 
 
 
-define ab = Character("Andrea", callback = name_callback, cb_name = "andrea", color="#d63e0c")
-define vl = Character("Vera", callback = name_callback, cb_name = "vera", color="#9cc7e4")
+define ab = Character("Andrea", callback = name_callback, cb_name = "andrea", color="#e0dcda")
+define vl = Character("Vera", callback = name_callback, cb_name = "vera", color="#8b8c8d")
 define sl =  Character("Sloane", callback = name_callback, cb_name = "sloane", color="#9cc7e4")
 define w =  Character("Waiter")
 define unknown =  Character("Burn", callback = name_callback, cb_name = "??", color="E0DEDE")
 define unknown2 = Character("???", callback=name_callback, cb_name = "???", color="#4E575DFF")
-define dm = Character("Dominic", callback = name_callback, cb_name = "dominic", color="#d63e0c")
+define dm = Character("Dominic", callback = name_callback, cb_name = "dominic", color="#463b37")
 define hk = Character("Rina", callback = name_callback, cb_name = "rina", color="#51408e")
 
 define tn = Character("Teen", color="#3a5d37")
@@ -201,8 +201,11 @@ default tooltip_posx = 0
 default tooltip_posy = 0
 
 label start:
+    init python:
+    
+        renpy.music.register_channel("ambience", "sfx", True)
     ## default combat_round = 1
-
+    $ husk_checked = False
     default blue_btn_selected = False   
     stop music
     pause 2.0
@@ -226,19 +229,15 @@ label start:
     $ boxesFilled = 0
     $ grabbedBlue = False
 
-    menu:
-        "Skip to chapter 1?":
-            jump chapter_1
-        "Keep going.":
-            jump demo
+   
     label demo:
         play sound  "WaterDripHotel.mp3" loop
-        show firefly_foreground_example
+
         "..."
         
         "..."
     
-        call screen bathroomintro
+        call screen bathroomintro 
         
         label test_body:
             
@@ -252,6 +251,7 @@ label start:
 
     
     label body:
+        
         "The soon-to-be-corpse isn't as bad as I expected him to be." 
         
         ##variables##
@@ -300,13 +300,14 @@ label start:
         $ soap_checked = False
         $ towels_checked = False
         label checkbathroom:
+            hide andrea
             call screen bathroom1
        
         
     label shampoo:
         play sound "BleachSwish.mp3"
         $ soap_checked = True
-        "This place is too cheap to have any of those complimentary shampoo bottles, so we had to bring our own."
+        "This place is too cheap to have any of those complimentary shampoo bottles, so we picked some up on the way."
         "There's more heavy-duty stuff mixed in there, too."
         "Bleach, disinfectant, stain remover."
         jump checkbathroom
@@ -325,12 +326,13 @@ label start:
             "I've taken pride in keeping it clean. It's just as good as the day I got it."
             "I run my hands over the handle, feeling for the grooves I've worn in."
             "The weight sits evenly in my grasp but I can't find it in myself to be comforted"
+            show andrea body sad at right
             "I tighten my grip, then unclench it."
             "I turn to meet the gaze of the soon-to-be-corpse. It hasn't wavered, even if the gurgling has quieted down."
             "He threatens to slide farther into the bathtub, his head lolling against the wall."
             "Its head. Its head. Not his."
             "Its head."
-            show andrea body sad at right
+            show andrea body stern at right
             "I stand up, willing my knees to comply."
             "His eyes–its eyes–the eyes of the soon-to-be corpse follow me all the way up."
             "This thing really is handy."
@@ -338,17 +340,25 @@ label start:
             "I've got a good swing by now. One shot's usually all I need to get the job done."
             "I draw back my arm and raise the hammer."
             "Try to raise it."
+            
             "Can't raise it."
+            show andrea body angry at right
             "{i}Damn it.{/i} Move."
             "It's a nice hammer-a really good fucking hammer."
+            show andrea body stern at right
             "It's probably the best friend I have in this entire shitty motel."
             "If I spin it just right, it's doing the hard part for me."
             "Gives me a good few feet between me and what I have to do."
             "Handy thing."
             "..."
+            show andrea body offput at right
             "I'm going to throw up."
             "The wave of vertigo sends the sledgehammer to the floor and me scrambling out of the door."
             scene hotel1 with fade
+            show glowing_campfire_example5:
+                yalign 1.0 yoffset -570 xanchor 0.0 xpos 1690 crop (0.0, 0.0, 1.0, 1.0) xysize(180, 250) alpha 0.5
+            show glowing_campfire_example6:
+                yalign 1.0 yoffset -676 xanchor 0.0 xpos 700 crop (0.0, 0.0, 1.0, 1.0) xysize(160, 200) alpha 0.5
             stop sound 
             play audio "DoorClose.mp3"
             "I clumsily throw it shut behind me."
@@ -380,12 +390,16 @@ label start:
         show andrea sad 
         "I bite my tongue before I let her hear the rest of the tremble in my voice."
         ab "It won't shut up."
+        show vera body shirt1 angry with MoveTransition(0.1):
+            xoffset 20
         vl "So you {i}didn't{/i} do it."
         "Vera crosses her arms."
-        show vera body shirt1 angry 
+        
+
         vl "What the hell? It's been an hour."
         show andrea body angry 
         ab "I just need some air."  
+        
         vl "You {i}need{/i} to get your shit together."
         vl "It doesn't have much left. Something's going to get infected sooner or later."
         "I turn away and begin rifling through the belongings strewn on the bed."
@@ -395,8 +409,9 @@ label start:
         "It's the last of three. It's going to good use."
         show andrea body sad 
         ab "I told you. I need some air."
-        vl "Don't be stupid; you can't leave."
+        vl "You can't leave; you know that."
         ab "I'm not going to leave."
+        play sound "Lighter.mp3"
         "I fish the lighter from the pocket and flick it to life."
         vl "You're stalling. Pussying around isn't going to make it any easier. You'll just have a hard reset when you get back to it."
         "The air turns bitter and I inhale a lungful of smoke. The burn feels more purging than acrid. My tension eases as much as my nerves will allow."
@@ -406,8 +421,12 @@ label start:
         "Vera's right. Next time I go in there-turn the soon-to-be into the {i}is{/i}. It's just going to be more pungent."
         vl "Okay, {i}alright{/i}. Take your breather, whatever."
         vl "Just give me one of those."
+        show vera body shirt1 neutral2 with MoveTransition(0.1):
+            xoffset 60
         "Without waiting a breath, she reaches out and grabs the cigarette out of my hand."
+        
         vl "Thanks for lighting it."
+        
         show andrea body angry 
         ab "What the hell!"
         "I expect her to smile, but it looks like even she's tired. Can't even manage to be properly coy."
@@ -418,13 +437,16 @@ label start:
         show vera body shirt1 annoyed 
         vl "You're driving me to smoke, {i}Andy{/i}, look how far you've pushed me."
         "I swear under my breath and get out the next cigarette. Down to my last one."
-        show andrea body sad 
+        show andrea body neutral 
         ab "Any signs of trouble while I was in there?"
         vl "No, no one's cracked the case in the last hour."
         vl "{i}But{/i}, that might change if you don't hur-"
+        show andrea body stern
         ab "I know."
+        show andrea body sad 
         ab "I'll do it. I know."
         "The second cig doesn't hit the spot as much as the first, but it gives me something to do with my hands."
+        show vera neutral2
         vl "Sure."
         "There's a pause after that."
         "We both stare at the clock as the red morphs from two thirty-one to thirty-two."
@@ -443,6 +465,7 @@ label start:
         vl "I mean, it deserves it."
         show vera body shirt1 happy 
         vl "Violating lodging regulations {i}and{/i} harboring two felons."
+        show andrea body neutral
         ab "Not felons yet-..."
         "She cuts me off."
         vl "Who in their right mind would check in?"
@@ -479,7 +502,7 @@ label start:
         play sound "DoorOpen.mp3" volume 1.3
         label kill_guy:
             stop music
-            scene fullbathroomim1
+            scene fullbathroomim1 with fade
             "I pull open the bathroom door."
             play sound "WaterDripHotel.mp3" loop
             "The soon-to-be-corpse's eyes are on me immediately. It's been looking in anticipation."
@@ -503,7 +526,7 @@ label start:
             "Reflexively, I open my mouth to say something to the soon-to-be-corpse. An apology, probably."
             "It doesn't make it past the shrapnel coating my throat."
             "I bring the hammer down."
-            play sound "MeatSound.mp3"
+            play sound "audio/SFX/HammerHit2.mp3"
            
             window hide
             show black
@@ -511,7 +534,7 @@ label start:
             pause 1.0
             window show dissolve
             "It does its job without protest."
-            hide custom_blood onlayer vfx with Dissolve(2.0)
+           
             play sound "WaterDripHotel.mp3" loop
             "It's harder than crushing down carapace and easier than impacting particularly sinewy muscle."
             show black at wave
@@ -524,21 +547,21 @@ label start:
             "What's left in its wake looks like the pulp of an overripe fruit. I can see the suggestion of hair, of eyes, of bones."
             "Part of me had hoped that if I destroyed someone thoroughly enough, they'd cross the threshold from human to meat."
             "They don't. They linger in the door frame."
-            show andrea body scared at right 
+            
             ab "{i}There{/i}."
             "I finally manage to grind out."
             ab "I did it. You happy?"
-            show andrea body scaredEC at right
+            
             ab "That enough?"
             "I place my hand on the edge of the bathtub. I don't quite know what to do with it."
             "I don't know what it wants me to do from here or how things work now."
             "The answer comes quickly."
             "For a moment I ignite."
             
-            scene andreaprologuecg
+            scene andreaprologuecg with fade
            
             
-            show glowing_campfire_example:
+            show glowing_campfire_example with dissolve:
                 yalign 1.0 yoffset -150 xanchor 0.0 xpos 270 crop (0.0, 0.0, 1.0, 1.0) xysize(800, 700) alpha 0.7
             "From the palm up and outward, veins are made kindling, and blood into fuel."
             "It should hurt. If there were any justice in the world it should fry my nerves."
@@ -550,9 +573,8 @@ label start:
             "Its disapproval-its rage, its vindictiveness-laps at me"
             ab "That wasn't part of the deal."
             "From where it flickers in my chest, the sensation descends down my arm."
-            unknown "Death was. You have given it to me it."
-            unknown "Sated. For now."
-            unknown "No."
+            unknown "Death was. You have given it to me."
+            
             play sound "FireNoise.mp3" loop
             
             "I grab the body's arm. I don't know if it's Burn enacting its will or just intuition."
@@ -563,66 +585,57 @@ label start:
             "It catches instantly. The heat is searing and I brace against pain that never comes."
             "Orange and red tear a warpath through goosebumped skin."
             "It crumbles into chalky black. The flesh comes next, then muscle."
-            
-            scene black
-            "I close my eyes after that."
-            "The smell is sickly-sweet, with a corroded metal undercurrent."
-            "I feel Burn prodding at the edge of my consciousness like an impatient pet."
-            "It wants me to look, wants me to shared in its wonder."
-            "I push it back. It's the closest I have to sway over it."
-            "I stay there until the crackling dies down."
-            stop sound fadeout 1.0
-            "I give it one more minute for good measure."
-            scene full br no body no highlight final
-            show andrea body scared at right
+            label body_dead:
+                scene black
+                "I close my eyes after that."
+                "The smell is sickly-sweet, with a corroded metal undercurrent."
+                "I feel Burn prodding at the edge of my consciousness like an impatient pet."
+                "It wants me to look, wants me to shared in its wonder."
+                "I push it back. It's the closest I have to sway over it."
+                "I stay there until the crackling dies down."
+                stop sound fadeout 1.0
+                "I give it one more minute for good measure."
+        
+            scene full br no body no highlight final at unblur
+           
             "When I open my eyes, there is only black."
             "Ash paints the bathtub. It clings to the faucet. It mixes with the droplets falling from it in an inky mush."
             unknown "Finished."
             unknown "I made it quick."
-            show andrea angry 
+            show andrea body angry 
             ab "{i}Thanks.{/i}"
             unknown "Ungrateful."
-            show andrea sad 
-            ab "We're done, right?"
+           
             show andrea offput
             ab "You're done, {i}right?{/i}"
             show andrea offputEC
             "Even if I try to hide the desperation in my voice, it doesn't matter with Burn."
             unknown "For now. Yes."
-            unknown "Sated. For now."
+            unknown "{i}For now.{/i}"
             unknown "The next. Later."
             show andrea angry
             ab "When?"
             "A pause."
             unknown "When I need it."
-            show andrea sad at right
+            show andrea sad 
             "Should've known better than to ask for a straight answer."
             "It leaves without a goodbye."
             "It leaves me with all the grace of a knife twisted out of a wound."
             "It leaves me alone."    
             "Even the faucet's stopped dripping."
-            "I slide to the floor, knees drawn up, hands pressing to my closed eyes until I see dots."
+            "I slide to the floor, knees drawn up, hands pressing to my eyes until I see dots."
             "Vera will come in soon; she has to have heard it."
             "I should start on clean up before she gives me shit."
         "I keep myself against the wall to avoid stepping in any of the aftermath."
+        window hide
         label test_clean:
             
-           
+            
             if gatheredItems == 3:
                 jump clean
             call screen cleaning_time
         
-    ## menu gathering:
-           
-            
-        ##   "Towels" if towels_grabbed == False:
-        ##     jump towels_grab
-            ##"Bleach" if bleach_grabbed == False:
-            ##  jump bleach_grab
-            ##"Brush"if brush_grabbed  == False :
-            ##  jump brush_grab
-            ##"Clean" if gatheredItems == 3:
-                ##jump clean
+  
                 
         label towels_grab:
             play sound "TowelHold.mp3"
@@ -684,7 +697,9 @@ label clean:
     label car_go:
 
         "Vera grabs the dufflebag."
+    
     "We leave the keys on the unmanned front desk down the hall and make our way out to the parking lot."
+    scene  parking lot at night_filter with dissolve 
     "We've been calling it 'the' van or 'our' van. It's really {i}my{/i} van. I got it on my dime: for suspiciously cheap."
     "I really don't want to know what it's been through before I got it, but it's getting the job done."
     "It's nondescript, durable, and has plenty of storage space."
@@ -699,9 +714,16 @@ label clean:
     hide andrea
     hide vera
     play sound "CarStartSfx.mp3"
+    
     "I coax the car feebly to life, but it's steady enough once we get on the road."
     play sound "CarAmbient.mp3" loop
     scene car bg aznight
+
+    
+    show glowing_campfire_example2:
+            pos(700, 720 ) xoffset -400 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 160) alpha 0.3
+    show glowing_campfire_example3:
+            pos(1800, 720 ) xoffset -1000 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 120) alpha 0.3
     show vera bodyflip shirt1flip neutralflipped at vera_car
     show andrea body neutral at andrea_car
 
@@ -742,6 +764,7 @@ label end:
     vl "If not we'll just look somewhere else."
     "..."
     vl "Or die, I guess."
+    show andrea body stern
     ab "Don't say that."
     show vera bodyflip shirt1flip happyflipped
     vl "I'm not saying we'll do that. It's just always a possibility."
@@ -754,6 +777,7 @@ label end:
     vl "And that was the last thing you ever said to me."
     vl "Makes you think."
     ab "That'd still be on my time."
+    show andrea body neutral
     ab "Technically."
     vl "Okay, so what if when we stopped, you went to go take a piss or whatever, and then I got hit by a car."
     ab "In the bathroom?"
@@ -766,6 +790,7 @@ label end:
     vl "That's cold."
     "..."
     vl "What were we on about again?"
+    show andrea stern
     ab "Sloane. Job. Maybe knowing someone."
     vl "That's, like, three things, anyway-"
     vl "Hopefully, whatever she throws at us isn't too much of a pain."
@@ -780,8 +805,10 @@ label end:
     ab "That'd be too easy, right?"
     ab "It said it was fine until it 'needed', which could mean, I don't know..."
     ab "I don't think even it knows."
+    show vera annoyedflip
     vl "Fucking headcase."
     "I tap my fingers along to the radio in an off-beat rhythm."
+    show andrea sad
     ab "I kind of just don't want to think about it right now."
     "The ash clings to the inside of my nose. The callouses that wear in my palms are only now easing."
     "It feels like I'm expecting something. Another ultimatium from Burn. Or a sudden wave of jesus-fucking-christ-you-heartless-monster. Or police sirens, because we did a sloppy job."
@@ -821,7 +848,7 @@ label end:
         jump after_car
     label holding_up:
         $ held_up = True
-       
+        show andrea body neutral
         ab "I mean, I know this isn't as much of a {i}thing{/i} for you. But, still."
         ab "You were the one who got him."
         vl "He didn't put up much of a fight."
@@ -962,11 +989,12 @@ label after_car:
     "When we walk in, the lady behind the desk looks as beleaguered as we both must feel."
     "If she's surprised to see people check in so late, it's concealed beneathed hooded lids and patchy eyeshadow."
     "We pay for our room-fifty dollars-which Vera cites as robbery under her breath."
-    scene hotel_2:
+    scene hotel_2 with Dissolve(0.7):
         matrixcolor BrightnessMatrix(-0.05) * TintMatrix ("#7C8587")
     
     "A cursory sweep of it shows no cockroaches-at least none big enough to notice, which is good enough for me."
     show andrea body neutral at right
+    show vera shirt1 neutral body at vera_spot
     vl "You think Sloane cares about when we come in?"
     ab "No, as long as it's not too late."
     ab "Don't think anyone's snapped up the job that quick."
@@ -1016,6 +1044,7 @@ label after_car:
         "I feel like I'm unearthing some long forgotten tomb when I peel back the dust-caked cover."
         "Maybe the promise of teasing my brain will bring me some calm."
     label opencrossWord:
+        window hide
         call screen crossword
         
         ##crossword
@@ -1160,7 +1189,7 @@ label wake_vera:
     hide andrea
     hide vera
     label sloane_diner:
-        "We dont have to worry about breakast, so we get out quick."
+        "We don't have to worry about breakast, so we get out quick."
     scene diner with fade
     "The drive over is shorter than the last. Most of the time is spent finding a place to park."
     "The Honey Tiger Diner is probably the most put-together amenity we've seen over the last two weeks."
@@ -1316,6 +1345,7 @@ label wake_vera:
     "At this point it's not about if Sloane believes us; it's it's question of whether she believes whatever we have going on is worth the effort to pry out of us."
     sl "I see."
     "She raps her fingers against the table, before taking her hand off the folder."
+    show sloane body smile
     sl "Good to know I can aid in some of those latent passions."
     sl "My friend can definitely help."
     "She gestures for us to open it."
@@ -1406,7 +1436,7 @@ label wake_vera:
         label egg_route:
             "The eggs look about as appetizing as anything can right now."
             "They left them a little too runny for what I usually prefer, but it's not like I asked them otherwise."
-            "It smells like they've glazed the bacon with some sort of honey. There's a sweet scent under the slight char."
+            "It smells like they've glazed the bacon with honey. There's a sweet scent under the slight char."
             jump vera_lookover
         label pancake_route:
             "They've been arranged in an even stack. I never figured out how these places manage to make them look so neat."
@@ -1558,7 +1588,7 @@ label wake_vera:
                 pause 0.2
     
                 repeat 
-            show andrea body scaredEC
+            
             "It's lukewarm. My free hand tightens on the sink."
             "Can't get my head straight; can't keep a face up for Sloane; can't choke down goddamn food."
             "Can't bash in a skull without Vera dropping it in my lap like a cat bringing in roadkill."
@@ -1581,7 +1611,7 @@ label wake_vera:
                 pause 0.2
     
                 repeat 
-            show andrea body scaredEC
+            
             "It might push its deadline up just to spite me."
             "Not that it'd call it spite."
             "It's always motivation with it. Encouragement. A test. The chance to be something better."
@@ -1589,7 +1619,7 @@ label wake_vera:
             "Stronger."
             "The off-beat {i}click, click{/i} of my shoes against the tile punctuates the thought that I've already been in here too long."
             "Someone else is gonna come in and see me."
-            "But it feels like if I go out there again, trying to make idle chatter while the scent of burnt meat lingers over me like cling wrap I'll collapse in on myself.."
+            "But it feels like if I go out there again, trying to make idle chatter while the scent of burnt meat lingers over me like cling wrap I'll collapse in on myself."
             "I just need a second."
             "I don't have a cigarette on me, so it's the next-best thing."
             ab "{i}Tyger, Tyger...{/i}"
@@ -1606,7 +1636,7 @@ label wake_vera:
                 pause 0.2
     
                 repeat 
-            show andrea body scaredEC
+            
             "I feel myself mumble out the words more than I hear myself say them."
             "Eighteen years and twelve grades of English, I have no idea why this is the thing I kept from it."
             ab "{i}Burning bright.{/i}"
@@ -1623,7 +1653,7 @@ label wake_vera:
                 pause 0.3
     
                 repeat 
-            show andrea body scaredEC
+            
             "The stanza's woven itself into the grooves of my muscle memory."
             "It's a ritual, habit, whatever."
             "It gives me something to do, keeps me grounded with a rhythm."
@@ -1642,9 +1672,9 @@ label wake_vera:
                 pause 0.3
     
                 repeat 
-            show andrea body scaredEC
+            
             "Not quite a comfort, but verging on one."
-            show andrea body scared
+            
             scene diner at night_filter
             show andrea body scared
             "I pry my eyelids open."
@@ -1655,7 +1685,7 @@ label wake_vera:
             
             
             "By the time I make it back to the table, my back's straight and I've swapped out the bile climbing up my throat for idle conversation."
-            show andrea body neutral with MoveTransition(0.8, enter=offscreenright):
+            show andrea body neutral:
                 xalign 0.9
                 yalign 1.0
             show sloane body stern:
@@ -1671,7 +1701,7 @@ label wake_vera:
             show andrea body sad
             "Sloane wishes us good luck on the job and hopes our-"
             show sloane smile
-            sl "-newfound freedom serves us well."
+            sl "-newfound freedom serves you well."
             "I thank her for the meal. She leaves."
             "The waiter asks if we want to take the food to go, and Vera answers 'yes' before I can decline."  
             hide andrea
@@ -1700,15 +1730,17 @@ label wake_vera:
             vl "Nothing my ass-"
             "She balls her other hand into a fist."
             vl "'Sloane likes me-...'"
+            show vera neutral2flipped
             "She does her best mimicry of me."
             vl "'She's our best shot'."
             ab "Can we {i}not{/i} do this? We got the job. She was gonna be suspicious of us anyway."
+            show vera angryflipped
             vl "Yeah, okay, you turning into a-a what-zombie halfway through breakfast didn't contribute to it at all."
             ab "I wasn't-..."
             show andrea body sad
             ab "I told you, my food was-..."
             "A low hiss escapes Vera."
-            vl "It wasn't. It wasn't fucking burnt. I told you to get a grip. Christ, you're worse than yesterday."
+            vl "It wasn't. It wasn't fucking burnt. I told you to get a grip. Christ, you're worse than yMoveTransitionesterday."
             show andrea body angry
             ab "{i}Let me go, Vera.{/i}"
             "For a moment, I think I'm going to have to wrench my hand free, before she pulls away sharply."
@@ -1782,6 +1814,8 @@ label wake_vera:
             "Vera's always like that. Leave the door open and she'll fall over herself to break for it."
             "I stay silent though, teeth gritted."
             "Slowly, she pulls away from the door, then leans back in her seat with a sigh."
+            show vera bodyflip shirt2flip neutral2flipped with MoveTransition(0.8):
+                xoffset 0
             vl "There. Thought so."
             show andrea body sad
             ab "Fuck you."
@@ -1799,14 +1833,14 @@ label wake_vera:
             show vera bodyflip shirt2flip neutral2flipped
             vl "Feel however bad you want. Cry yourself to sleep. Bottle it up. You're good at that."
             vl "Just don't let it screw us over. You got a chance most people didn't it and it'd be stupid if you wasted it-because you couldn't keep it together over breakfast and someone got too curious."
+            show vera bodyflip shirt2flip sadflipped 
             vl "What happened sucks. Not fair. Etcetera etcetera, But it did so-..."
             "She puts her hands up."
             vl "Guess you'll have to deal with it."
             show andrea body sad 
             ab "I {i}am{/i} dealing with it."
             ab "Maybe if you give me more than twelve hours, I'll save some more face."
-            show vera bodyflip shirt2flip sadflipped at vera_car with move:
-                xoffset 0
+            
             vl "Okay."
             "A stalemate is the closest thing to an admission of guilt I'll get from her."
             play sound "audio/CarStartSFX.mp3"
@@ -1826,6 +1860,10 @@ label wake_vera:
             "I consider going for the radio and a glance out of the corner of my eye tells me Vera is too, but neither of us make a move."
             "A tacid admission that we're both too spent to talk."
             scene car bg aznight with fade
+            show glowing_campfire_example2:
+                pos(700, 720 ) xoffset -300 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 160) alpha 0.3
+            show glowing_campfire_example3:
+                pos(1800, 720 ) xoffset -1000 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 100) alpha 0.3
             "We track down a place pretty easy, around eight."
             play sound "SFX/keys1.mp3"
             "I pay the front desk. We get the keys."
@@ -1895,6 +1933,7 @@ label wake_vera:
             play sound "audio/CarStartSFX.mp3"
             play sound "CarAmbient.mp3" loop
             scene carbgazday with fade
+            
             show vera bodyflip shirt3flip neutral2flipped at vera_car
             show andrea body neutral at andrea_car
             "The traces of last night still linger in the car, but get lost in the rumbling of the road quickly enough."
@@ -2250,7 +2289,7 @@ label wake_vera:
         ab "Low profile, remember?"
         "Me especially."
         "Vera bites her lip."
-        vl "Yeah, yeah."
+        vl "Right, yeah. I get it.."
         vl "Info better be worth it."
         ab "Better be..."
        
@@ -2339,6 +2378,8 @@ label wake_vera:
             xoffset -200
         vl "Too much gentleness in your eyes."
         vl "They'll see right through you."
+        show andrea body happy with move:
+            xoffset 20
         ab "And you've got some sort of death stare?"
         show vera happyflipped
         "She rolls her eye, then points to the place where her other one should be."
@@ -2381,6 +2422,7 @@ label wake_vera:
         label stripmall:
             scene parking lot with fade
         play music "audio/Music/Ambience/ominousambient.mp3"
+
         "It's the afternoon, so it's pretty busy."
         "On one hand, it's good, because there're a lot of options." # i would just write out 'there are' instead of 'there're' for the next two lines. Feels a lil less awkward
         "On the other, {i}there're a lot of options.{/i}"
@@ -2424,8 +2466,10 @@ label wake_vera:
                 jump UuaUuas
 
         label UuaUuas:
-        
+            
             scene uuauua with fade
+            show glowing_campfire_example4:
+                yanchor 1.0 ypos 300 xanchor 0.0 xpos 1000 crop (0.0, 0.0, 1.0, 1.0) xysize(500, 20) alpha 0.5 rotate 12
             play sound "SFX/UuaUuaBell.mp3" #add music for this section, silence is awkward
             play music "audio/Music/Ambience/upbeat ambient_2.mp3"
             "It's identical to every other one I've been to."
@@ -2503,13 +2547,14 @@ label wake_vera:
                 "..."
                 "...."
                 tn "Wait, yeah-sort of. Does it count if I've only heard of one?"
-
+                show andrea happy
                 ab "Sure." 
                 tn "I think Tammy, Tammy's my manager, she's not in, 'cause she's having a kid."
                 tn "Anyway. Tammy said that the nightshift janitor told {i}her{/i} that he saw something while he was taking out the trash."
                 tn "I think it was like...in the grass."
                 tn "It was...watching him? Or he thought it was."
                 tn "I dunno if he was making it up. He's, like....old. I think he's thirty, or something."
+                show andrea neutral
                 ab "Mhm. Ancient."
                 "Some part of me withers away."
                 tn "So, he went inside pretty quick. But he said-or Tammy said, that he said-it was long."
@@ -2736,16 +2781,17 @@ label wake_vera:
         vl "Pretty awesome, actually."
         ab "Oh?"
         "It's nice to hear the anticipation in her voice."
+        show vera happy
         vl "Yeah, think I found a piece of it. Donovan is probably gonna shit himself."
         ab "Ew-...do you mean Dominic?"
         vl "Yeah, him too."
         ab "Still gross, dude. Anyway."
-        ab "The cashier at the UaUa's mentioned some weird stuff that's been happening nearby."
+        ab "The cashier at the UuaUua's mentioned some weird stuff that's been happening nearby."
         ab "Feels Paragon related. You might have a better idea than me, though."
         vl "We should meet back up, where are you now?"
         "I sometimes forget she's technically only been in the game for a year or so. She's taken to this life pretty well."
     
-        ab "The UaUa's, I'm gonna circle around back-apparently, there's some kind of weird stain."
+        ab "The UuaUua's, I'm gonna circle around back-apparently, there's some kind of weird stain."
         vl "Ooo, scary. Hey-can you get me a hoagie?"
         "Guess crawling around the parking lot worked up an appetite."
         ab "Mmm. Maybe."
@@ -2795,6 +2841,7 @@ label wake_vera:
         "They're really bad at dying. Even if you chop them up, if there's still enough of their bodily functions left, they try and stick themselves back together."
         "What actually counts for 'bodily functions' varies. There's an annoying trial and error to it."
         vl "Maybe one of its victims put up a fight, or maybe it's just real clumsy."
+        show vera happy
         vl "Aaanyway, my guess is it retreated somewhere near the outskirts of the lot."
         vl "What about you-what am I supposed to be looking at?"
         ab "Here."
@@ -2802,6 +2849,7 @@ label wake_vera:
         "It's like the cashier had said. There's a set of white splotches along the asphalt. The contrast is stark, like its' been acid washed."
         ab "She also said that the janitor saw something watching him when taking out the trash."
         ab "He assumed it was an animal."
+        show vera neutral
         vl "{i}Nice{/i}, so we have some sort of trail."
         "She makes a vague gesture from where I assume she went, to back here."
         vl "Gooey, acidic"
@@ -3632,6 +3680,10 @@ label wake_vera:
         "We barely cram all the bags in the back."
         "They reek even with the AC cranked all the way up."
         scene car bg aznight with fade
+        show glowing_campfire_example2:
+            pos(700, 720 ) xoffset -400 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 160) alpha 0.3
+        show glowing_campfire_example3:
+            pos(1800, 720 ) xoffset -1000 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 120) alpha 0.3
         label back_to_dom:
             "I don't bother with the radio this time, fiddling around for a station is going to be annoying."
             "I zone out without its assistance, so the drive goes by quickly."
@@ -3696,7 +3748,7 @@ label wake_vera:
             play music "Music/Ambience/upbeatambient.mp3" #if this is not the vibe please let me know. When I added this in, I hadn't cut out the combat music from earlier yet so it was just playing on loop for like an hour straight and I had to listen to something else
             "We're greeted with the same mess from before, for the most part."
             "I think a few shirts may be folded, rather than thrown onto the ground."
-            show vera body neutral2 at left 
+            show vera body neutral2 shirt3 at left 
             vl "What kind of stuff does he even have you do?"
             vl "I haven't heard of any mentees being lab assistants."
             show avery body happy:
@@ -3718,7 +3770,7 @@ label wake_vera:
             ab "Makes sense. I get that."
             "It's better to cut off Vera before she starts grilling them."
             show vera body neutral
-            vl "Maybe you can teach them him how to swing around a hammer."
+            vl "Maybe you can teach them how to swing around a hammer."
             "She nudges me. There's a {i}squelch{/i} as the bag over her shoulder shifts."
             show avery body embarrassed
             al "Oh."
@@ -3877,50 +3929,52 @@ label wake_vera:
             play sound "audio/SFX/FastFootsteps.mp3"
             hide vera with moveoutleft
             pause 0.3
-            scene car bg aznight with fade
-            
-         
-            show vera bodyflip shirt3flip neutral2flipped at vera_car
-            play music "audio/SFX/NightCricket.wav" loop
-            vl "Glad I don't have to deal with those two anymore."
-            show andrea body neutral at andrea_car
-            ab "Really? I couldn't tell."
-            ab "Dominic was helpful but, y'know, I get it. He was kinda- {i}eh{/i}."
-            ab "But, what did Avery do?"
-            show vera angryflipped
-            vl "It's just, like-"
-            "She throws her hands in the air."
-            vl "{i}You know?{/i}"
-            ab "Not really."
-            vl "It's like...like- when you see a hamster, or a mouse, just some kinda tiny animal."
-            show vera annoyedflip
-            vl "And they just kinda stare up at you? And you know you can squish 'em so easy."
-            show vera neutral2flipped
-            vl "And you know you shouldn't, but also you just kinda wanna-"
-            #show 
-            "She clasps her hands together."
-            show vera angryflipped
-            vl "And it's {i}so{/i} annoying, 'cause they're sitting there, and they don't even know."
-            ab "Uh-huh."
-            "I nod slowly."
-            show vera neutral2flipped
-            vl "You think I'm being an asshole."
-            ab "No-well-"
-            show andrea stern
-            ab "Kind of-"
-            show andrea offput
-            ab "But not-"
-            
-            ab "Just weird. You have to know that too."
-            "She leans in her seat."
-            vl "I know. I didn't think you'd get it."
-            "I resist the urge to roll my eyes."
-            "This again."
-            show andrea neutral
-            ab "It'd be easier if you explained it like a normal person."
-            ab "Just say you think they were dumb, or annoying."
-            ab "Keep it concise."
-            vl "Guess they were naiive, or whatever."
+            label after_dom_talk:
+                scene car bg aznight with fade
+                
+                
+                show vera bodyflip shirt3flip neutral2flipped at vera_car
+                play music "audio/SFX/NightCricket.wav" volume 0.5 loop
+                play ambience "audio/SFX/CicadaBuzz.mp3" volume 2.0 loop
+                vl "Glad I don't have to deal with those two anymore."
+                show andrea body neutral at andrea_car
+                ab "Really? I couldn't tell."
+                ab "Dominic was helpful but, y'know, I get it. He was kinda- {i}eh{/i}."
+                ab "But, what did Avery do?"
+                show vera angryflipped
+                vl "It's just, like-"
+                "She throws her hands in the air."
+                vl "{i}You know?{/i}"
+                ab "Not really."
+                vl "It's like...like- when you see a hamster, or a mouse, just some kinda tiny animal."
+                show vera annoyedflip
+                vl "And they just kinda stare up at you? And you know you can squish 'em so easy."
+                show vera neutral2flipped
+                vl "And you know you shouldn't, but also you just kinda wanna-"
+                #show 
+                "She clasps her hands together."
+                show vera angryflipped
+                vl "And it's {i}so{/i} annoying, 'cause they're sitting there, and they don't even know."
+                ab "Uh-huh."
+                "I nod slowly."
+                show vera neutral2flipped
+                vl "You think I'm being an asshole."
+                ab "No-well-"
+                show andrea stern
+                ab "Kind of-"
+                show andrea offput
+                ab "But not-"
+                
+                ab "Just weird. You have to know that too."
+                "She leans in her seat."
+                vl "I know. I didn't think you'd get it."
+                "I resist the urge to roll my eyes."
+                "This again."
+                show andrea neutral
+                ab "It'd be easier if you explained it like a normal person."
+                ab "Just say you think they were dumb, or annoying."
+                ab "Keep it concise."
+                vl "Guess they were naiive, or whatever."
             show vera annoyedflip
             vl "They'll bite it at some point. I can feel it."
             show andrea stern
@@ -3929,7 +3983,7 @@ label wake_vera:
             show vera sadflipped
             vl "Just annoying."
             "I {i}tap, tap, tap{/i}, my fingers on the wheel."
-            ab "That's presumptious."
+            ab "You're jumping to conclusions."
             ab "They might get it, maybe they're just not excited to share with someone they  just met."
             show vera annoyedflip
             vl "You asked."
@@ -3937,22 +3991,31 @@ label wake_vera:
             "Getting Vera to change her mind about anything once she's set on it is like pulling teeth."
             ab "I know, I know."
             "I don't want to agree just to pacify her, but I'm not about to lecture her, either."
-            show andrea neutral
+            hide andrea
+            show andrea body neutral onlayer sprites at andrea_car
             ab "...Let's just take what we can get. Neither of them are your problem anymore."
             "She presses her hands into her eyes."
             vl "Mhm, yeah."
             vl "You're right."
-            show vera neutral2flipped
+            hide vera
+            show vera bodyflip shirt3flip neutral2flipped onlayer sprites at vera_car
             vl "We should probably park somewhere else."
             vl "We'll get weird looks if we stay here over night."
             play sound "audio/CarStartSfx.mp3"
+            show glowing_campfire_example2 onlayer master:
+                pos(700, 720 ) xoffset -400 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 160) alpha 0.3
+            show glowing_campfire_example3 onlayer master:
+                pos(1800, 720 ) xoffset -1000 yoffset -220 crop (0.0, 0.0, 1.0, 1.0) xysize(850, 120) alpha 0.3
             "We're of the same mind- I'm already starting the car."
             #show menu, music?
             "I drive for a bit - half an hour - then pull into the first rest stop I see."
             "Vera passes out a few minutes after I stop."
             "For a light sleeper, she can pass out basically anywhere."
-            hide vera with dissolve
+            hide vera onlayer sprites with dissolve
             "I let the car run a little longer, trying to make as much use of the AC as I can, then turn it off."
+            hide glowing_campfire_example2 with dissolve
+            hide glowing_campfire_example3 with dissolve
+            
             "Its death leaves me with nothing besides the buzz of cicadas and Vera's breathing for company."
             "As tired as I am, you'd think it'd be easier to fall asleep."
             "I should practice what I told Vera and just let this lead give me some peace of mind."
@@ -3966,25 +4029,27 @@ label wake_vera:
             "I'm lucky it hasn't taken my attempts to seperate us as a slight."
             "Maybe it has that little faith in me."
             "I lean the car seat back as far as I can."
-            show andrea sad
+            show andrea sad onlayer sprites
             "I'll prove it wrong- I {i}have{/i} to."
-            show andrea offputEC
+            show andrea offputEC onlayer sprites
             "{i}Thick, pooling blood. Stinking corpse flesh. The last gasps of air spasming through the body in a death rattle.{/i}"
             "I won't let Vera throw some poor idiot in front of me like she's a cat depositing roadkill on their door step, then wondering why they aren't eating."
             "This won't be a dead end."
             "I'll get something out of Rina."
-            show andrea neutral
+            show andrea neutral onlayer sprites
             "I stop my train of thought at that."
             "Nothing past that is worth mulling over."
             "{i}Tiger, Tiger, burning bright.{/i}"
             stop music
+            stop ambience
         play sound "audio/CarAmbient.mp3" #dominic music is still playing here. Prolly should keep scene silent
+        hide andrea onlayer sprites
         scene carbgazday with fade
-        show andrea body neutral at andrea_car
+        
         "The next day goes by quickly, so does the day after that."
         "It's just road, and road, and road."
         "The endless expanse of highway, only broken up by exits or signage."
-        "I keep an ear out for any reports on the radio about what happened at the UaUa's."
+        "I keep an ear out for any reports on the radio about what happened at the UuaUua's."
         "If there's anything, it's not important enough to make it past state lines."
         "We {i}did{/i} do a decent job at clean up."
         "We reach Nevada about three days in. Our exit takes us into rocky lowland, dotted with sagebrush, thats gradually joined by juniper pine."
@@ -4003,7 +4068,8 @@ label wake_vera:
         "I'm out like a light."
         label before_husk_hotel :
             stop music
-            scene hotel1 at alt_hotel: 
+            stop sound
+            scene hotel1 at alt_hotel with fade: 
                 blur 3.6
                 pause 0.1
                 blur 3.5
@@ -4241,17 +4307,24 @@ label wake_vera:
         "Reaching the bottom of the stairs feels like emerging out of some dark tunnel."
         "I rise onto my tip toes. {i}Keep to the back of each step, they're firmer.{/i}"
         "I grip the handle and - inch by painstaking inch - turn it, then push."
+        
         label husks_livingroom:
+            
             play music "audio/Music/Ambience/Ambience3.mp3"
-            $ husk_checked = False
+            
             scene livingroomhuskim with fade
+            show expression CreateFlutterParticles(kind="dust_example",
+            xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150))with Dissolve(0.8):
+                yalign 0.5
+                crop (0.0, 0.0, 1.0, 1.0)
+                
             "Dull light catches the dust particles, revealing some kind of study."
             
             
             ab "Reminds me of Dominic's lab." 
-            show andrea body neutral
+            show andrea body neutral 
             vl "The nerdy types are all the same."
-            show vera body shirt3 neutral2 at vera_spot
+            show vera body shirt3 neutral2 at vera_spot 
             "She tracks her gaze across the room. I follow it." 
             "Empty."
            
@@ -4267,9 +4340,15 @@ label wake_vera:
            
             $ shelf_examined = False
             label invest_husk:
+                hide expression CreateFlutterParticles onlayer screens
                 if  weapon_examined == True and shelf_examined == True:
                     jump after_husk
                 else:
+                    hide expression CreateFlutterParticles onlayer master
+                    show expression CreateFlutterParticles(kind="dust_example",
+                    xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150))onlayer screens with Dissolve(0.8):
+                        yalign 0.5
+                        crop (0.0, 0.0, 1.0, 1.0)
                     call screen husks_living_map
             #make this an image map
         #label invest_husk:
@@ -4286,10 +4365,12 @@ label wake_vera:
                 #jump shelf
         
         label weapons:
+            scene onlayer screens
+            
             hide screen husks_living_map
             "I join Vera as she peruses the display."
             "Her eye glimmers, like she's a kid on Christmas."
-            show vera body neutral
+            show vera body neutral at left
             vl "I think these are legit."
             vl "Proper Paragon ones, not just replicas."
             "She gestures to a machete, with a lattice work of runes trailing down the blade."
@@ -4318,7 +4399,9 @@ label wake_vera:
             jump invest_husk
         
         label shelf:
+            scene onlayer screens
             hide screen husks_living_map
+            
             "It's hard to know where to start. The selection seems arbitrary: shining hard cover next to barely held together journals."
             "Thin paperback, barely a few pages long, squashed by bloated leather bound tomes."
             "I opt for something that looks handwritten. It's one of those cheap, moleskin notebooks."
@@ -4338,6 +4421,8 @@ label wake_vera:
             jump invest_husk
 
         label after_husk:
+            scene onlayer screens
+           
             $ husk_checked = True
             "We don't find anything else of note between the two of us."
             show vera neutral2
@@ -4411,7 +4496,15 @@ label wake_vera:
                 
                 "The force is enough to push it open."
                 "I step in and-"
-                scene huskdeath
+                
+                scene huskdeath at night_filters(-0.01, "#c4a3daff")
+                show glowing_campfire_example:
+                    pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
+                show expression CreateFlutterParticles(kind="dust_example2",
+                xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150)) with Dissolve(0.8):
+                    yalign 0.5
+                    crop (0.0, 0.0, 1.0, 1.0)
+                
                 play music "<loop 19.20>BodyFindWhole.mp3"
               
                 ab "{i}Jesus Christ.{/i}"
@@ -4436,25 +4529,41 @@ label wake_vera:
                 "I feel her shuffle past me."
                 "I'll give myself a few seconds to knit back together."
                 "{i}Tyger, tyger.{/i}"
-                scene huskdeath
-               
-               
+                scene huskdeath at night_filters(-0.01, "#c4a3daff"), unblur 
+                show glowing_campfire_example onlayer screens:
+                    pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
+                show expression CreateFlutterParticles(kind="dust_example2",
+                xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150)) onlayer screens with Dissolve(0.8):
+                    yalign 0.5
+                    crop (0.0, 0.0, 1.0, 1.0)
                 "I peel my eyes open."
                 "Vera crouches by the corpse, her hand hovering over the mark on its chest."
                 vl "Stab wound, I think."
                 vl "Not {i}too{/i} deep."
                 "I keep my back against the wall as I shuffle closer."
                 "If I can't keep my eyes on it, I may as well put them to use."
+              
                 label checking_corpse: #error pops up for this whole segment, prolly due to lack of image map. Still noting anyways
-                    
+                   
                     if knife_check == True and pills_check == True and chains_check == True:
                         jump after_check_husk
                     else:
-                        call screen husks_body_map
+                        show glowing_campfire_example onlayer screens:
+                            pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
+                       
+                        show expression CreateFlutterParticles(kind="dust_example2",
+                        xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150)) onlayer screens with Dissolve(0.8):
+                            yalign 0.5
+                            crop (0.0, 0.0, 1.0, 1.0)
+                        
+                        call screen husks_body_map 
                                 
 
                 
                 label knife_hilt:
+                    scene onlayer screens
+                    show glowing_campfire_example:
+                        pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
                     $ knife_check = True
                     "A stab wound. A knife. Icepick. Something like that."
                     "Nothing sticks out."
@@ -4466,9 +4575,13 @@ label wake_vera:
                     "The blade is missing. Clean: like it was never there in the first place."
                     "Runes wrap all the way around it."
                     "Maybe I'll compare it to the rack from earlier."
+                    
                     jump checking_corpse
 
                 label pills:
+                    scene onlayer screens
+                    show glowing_campfire_example:
+                        pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
                     $ pills_check = True
                     "There. On the nightstand."
                     "It's a clear bottle with a yellow wrapper: must be OTC."
@@ -4478,33 +4591,39 @@ label wake_vera:
                     "The mouth is ajar. Nothing comes from it."
                     vl "I don't think it's the stuff that did her in."
                     vl "Either it wasn't enough, or she got-got before it had a chance."
+                    
                     jump checking_corpse
                 label chains:
+                    show glowing_campfire_example:
+                        pos(-3000,-3200 ) crop (0.0, 0.0, 1.0, 1.0) xysize(6000, 5000) alpha 0.3
+                    scene onlayer screens
                     $ chains_check = True
                     "Some kind of spike has been crudely nailed into the wood floor. A metal chain is attached to it."
                     "It goes halfway across the room - ending in a cuff - that stops just short of the ankle."
                     "{i}It got in the floor somehow.{/i}"
                     "A hammer. Nails next to it. Near the corner of the room."
+                   
                     jump checking_corpse
 
 
                 label after_check_husk:
                     "I relay my findings to Vera."
                     "She's conducted her grim work in silence."
-                    show vera body neutral2
+                    show vera body neutral2 at vera_spot onlayer screens
                     vl "I don't think she's been dead for too long."
                     "She doesn't sound sure."
-                    show andrea body offput
+                    show andrea body offput onlayer screens
                     ab "Shouldn't- you shouldn't-"
+                    show andrea body scared onlayer screens
                     ab "Probably shouldn't touch your hair-..after-"
                     "It's half reprimand, half forced out, grating attempt at humour."
-                    show vera annoyed
+                    show vera annoyed onlayer screens
                     vl "I'll shower later."
-                    show vera neutral2
+                    show vera neutral2 onlayer screens
                     vl "Anyway are you-...do you need to sit out?"
                     vl "Or something."
                     ab "I'm good."
-                    show andrea stern #i got rid of the dissolve, I see the effect you're going for. But it pauses the action too long which makes it awkward
+                    show andrea stern  onlayer screens#i got rid of the dissolve, I see the effect you're going for. But it pauses the action too long which makes it awkward
                     ab "I'm good."
                     vl "...M'kay."
                     vl "Well. It looks like she was killed in one."
@@ -4517,7 +4636,7 @@ label wake_vera:
                     "I ball my right hand into a fist, then peel off the glove."
                     "The color is different- deep crimson rather than sickening green- and the harsh lines cluster closer together."
                     "I dig, dig, {i}dig{/i} my teeth into my cheek to keep my expression in check."
-                    show andrea sad
+                    show andrea sad onlayer screens
                     ab "Same as me."
                     vl "{i}Yeah.{/i}"
                     "Vera crosses her arms."
@@ -4533,18 +4652,29 @@ label wake_vera:
                     show andrea offput
                     ab "Study. Let's check out the rest of it."
                     vl "Maybe this'll give us some stuff to chew on."
+                    scene onlayer screens
+                    scene livingroomhuskim with fade
+                    
+                    show expression CreateFlutterParticles(kind="dust_example", xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150))onlayer screens with Dissolve(0.8):
+                        yalign 0.5
+                        crop (0.0, 0.0, 1.0, 1.0)
                     "I'm already out of there."
                     "The musty air drives away the sweet decay cling-wrapping the inside of my throat."
-                    scene livingroomhuskim #add msuic here
+                    
+                    "What does one-hundred and however many pounds of dead flesh do for me?"
+                    
+                    
+                    
                     "{i}What now?{/i}"
                     "What am I looking for?"
                     "{i}Chew on?{/i}"
-                    "What does one-hundred and however many pounds of dead flesh do for me?"
+                    
                     $ weapons_2_checked = False
                     $ shelf_2_checked = False
                     
                     
                     label invest_husk_2:
+                        stop music
                         if weapons_2_checked == True and shelf_2_checked == True:
                             jump husk_study_checked_2
                         else:
@@ -4564,12 +4694,12 @@ label wake_vera:
 
                     "Based on the distance from the other end, it couldn't have been that big."
                     "I mumble as much to Vera."
-                    show vera body neutral shirt3 at vera_spot
+                    show vera body neutral shirt3 at vera_spot onlayer screens
                     vl "That tracks. Dagger, hunting knife, in that vein."
-                    show andrea body sad at right
+                    show andrea body sad at right onlayer screens
                     ab "You think it matches the size of the-"
                     "Vera cuts me off, like she assumes I won't be able to choke it out."
-                    show vera neutral2
+                    show vera neutral2 onlayer screens
                     vl "I'm not an expert, but I think it matches the wound."
                     "{i}Why did she think this could help?{/i}"
                     "{i}What did she use to make it?{/i}"
@@ -4651,6 +4781,7 @@ label wake_vera:
                     #sfx weapon?
                     #music
                     "The door's thrown inward with a screech of wood and metal."
+                    play sound "audio/SFX/DoorSlam.mp3"
                     "The knob slams into the drywall with enough force to crack it."
                     "In it's wake a figure appears: coiled muscle hewn in to a broad frame, swathed in scarlet, and poised for violence."
                     "Her narrowed eyes betray no anger, just the certainty that she's exactly where she needs to be."

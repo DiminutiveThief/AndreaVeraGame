@@ -114,8 +114,9 @@ style frame:
 
 screen say(who, what):
     style_prefix "say"
-
+ 
     window:
+    
         id "window"
 
         if who is not None:
@@ -277,7 +278,7 @@ screen quick_menu():
 
             imagebutton:
                 idle "GUI/backreal.png"
-                hover "GUI/backhlreal.PNG"
+                hover "GUI/backhlreal.png"
                 action Rollback()
             imagebutton:
                 idle "GUI/logreal.png"
@@ -1738,7 +1739,7 @@ style main_menu_frame:
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background "gui/phone/overlay/game_menu2.png"
 
 style game_menu_navigation_frame:
     variant "small"

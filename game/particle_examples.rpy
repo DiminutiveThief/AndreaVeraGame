@@ -67,28 +67,28 @@ label test_particles():
         "Walkthroughs"
 
         "Image, amount, and particle_size":
-            call test_particles_image_amount_size
+            call test_particles_image_amount_size from _call_test_particles_image_amount_size
 
         "Speed, velocity, and acceleration":
-            call test_particles_speed
+            call test_particles_speed from _call_test_particles_speed
 
         "Slow start, fast, and delay":
-            call test_particles_slow_fast_delay
+            call test_particles_slow_fast_delay from _call_test_particles_slow_fast_delay
 
         "Distribution functions":
-            call test_particles_distribution
+            call test_particles_distribution from _call_test_particles_distribution
 
         "Start positions":
-            call test_particles_start_positions
+            call test_particles_start_positions from _call_test_particles_start_positions
 
         "Masks and static images":
-            call test_particles_masks_static
+            call test_particles_masks_static from _call_test_particles_masks_static
 
         "Flutter Particles":
-            call test_flutter_particles
+            call test_flutter_particles from _call_test_flutter_particles
 
         "Perspective Particles":
-            call test_perspective_particles
+            call test_perspective_particles from _call_test_perspective_particles
 
         "-> Particle Examples":
             jump test_particles_examples
@@ -98,15 +98,15 @@ label test_particles():
 
     menu test_particles_examples(screen="test_particles_choices"):
         "Falling snow":
-            call test_particles_snow
+            call test_particles_snow from _call_test_particles_snow
         "Campfire smoke and sparks":
-            call test_particles_campfire
+            call test_particles_campfire from _call_test_particles_campfire
         "Falling leaves":
-            call test_particles_leaves
+            call test_particles_leaves from _call_test_particles_leaves
         "Fireflies":
-            call test_particles_fireflies
+            call test_particles_fireflies from _call_test_particles_fireflies
         "Rain":
-            call test_particles_rain
+            call test_particles_rain from _call_test_particles_rain
         "-> Back to walkthroughs":
             jump test_particles_menu
 
@@ -614,7 +614,9 @@ label test_particles_snow():
     "And finally, the foreground. This layer only has a few particles, with start times on a delay."
     "Its particles are the biggest and closest to the camera, and they have some ATL applied to them for added interest."
     return
-
+image room_light:
+    Transform(create_radius_mask(Transform("#ec660c", xysize=(180, 180), alpha=0.7),
+        width=60, xysize=(180, 180)), matrixcolor=TintMatrix("#da3908"), align=(0.5, 0.5))
 image faux_campfire = Fixed(
     Transform(create_radius_mask(Transform("#ec660c", xysize=(180, 180), alpha=0.7),
         width=60, xysize=(180, 180)), matrixcolor=TintMatrix("#da3908"), align=(0.5, 0.5)),
@@ -623,6 +625,38 @@ image faux_campfire = Fixed(
     Transform(create_radius_mask(Transform("#ec660c", xysize=(90, 90), alpha=0.7),
         width=60, xysize=(90, 90)), matrixcolor=TintMatrix("#f1a61a"), align=(0.5, 0.5)),
 xysize=(180, 180))
+
+image faux_campfire2 = Fixed(
+    Transform(create_radius_mask(Transform("#5b185c", xysize=(180, 180), alpha=0.7),
+        width=60, xysize=(180, 180)), matrixcolor=TintMatrix("#b28ce2"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#b782c9", xysize=(130, 130), alpha=0.7),
+        width=60, xysize=(130, 130)), matrixcolor=TintMatrix("#de99ea"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#ec660c", xysize=(90, 90), alpha=0.7),
+        width=60, xysize=(90, 90)), matrixcolor=TintMatrix("#f1a61a"), align=(0.5, 0.5)),
+xysize=(180, 180))
+
+image faux_campfire3 = Fixed(
+    Transform(create_radius_mask(Transform("#e3c76b", xysize=(180, 180), alpha=0.7),
+        width=60, xysize=(180, 180)), matrixcolor=TintMatrix("#e8b57d"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#d9e28a", xysize=(130, 130), alpha=0.7),
+        width=60, xysize=(130, 130)), matrixcolor=TintMatrix("#eee09f"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#e6e0af", xysize=(90, 90), alpha=0.7),
+        width=60, xysize=(90, 90)), matrixcolor=TintMatrix("#eac478"), align=(0.5, 0.5)),
+xysize=(180, 180))
+
+image faux_campfire5 = Fixed(
+    Transform(create_radius_mask(Transform("#c6c276", xysize=(180, 180), alpha=0.7),
+        width=60, xysize=(180, 180)), matrixcolor=TintMatrix("#e2ab8c"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#c7c982", xysize=(200, 200), alpha=0.2),
+        width=60, xysize=(130, 130)), matrixcolor=TintMatrix("#ffcc66"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#b782c9", xysize=(130, 130), alpha=0.7),
+        width=60, xysize=(130, 130)), matrixcolor=TintMatrix("#ffcc66"), align=(0.5, 0.5)),
+    Transform(create_radius_mask(Transform("#ec660c", xysize=(90, 90), alpha=0.7),
+        width=60, xysize=(90, 90)), matrixcolor=TintMatrix("#b8a37b"), align=(0.5, 0.5)),
+xysize=(180, 180)
+    
+)
+    
 image glowing_campfire_example:
     'faux_campfire'
     block:
@@ -644,6 +678,108 @@ image glowing_campfire_example:
                 easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
         repeat
 
+image glowing_campfire_example2:
+    'faux_campfire2'
+    block:
+        block:
+            choice:
+                easein 0.2 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.3 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.1 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.4 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+        block:
+            choice:
+                easeout 0.2 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.1 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+        repeat
+image glowing_campfire_example3:
+    'faux_campfire2'
+    block:
+        block:
+            choice:
+                easein 0.2 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.3 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.1 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.4 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+        block:
+            choice:
+                easeout 0.2 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.1 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+    repeat
+image glowing_campfire_example4:
+    'faux_campfire3'
+    block:
+        block:
+            choice:
+                easein 0.2 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.3 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.1 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.4 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+        block:
+            choice:
+                easeout 0.2 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.1 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+    repeat
+
+
+image glowing_campfire_example5:
+    'faux_campfire5'
+    block:
+        block:
+            choice:
+                easein 0.2 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.3 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.1 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.4 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+        block:
+            choice:
+                easeout 0.2 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.1 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+        repeat
+image glowing_campfire_example6:
+    'faux_campfire5'
+    block:
+        block:
+            choice:
+                easein 0.2 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.3 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.1 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+            choice:
+                easein 0.4 matrixcolor HueMatrix(12)*BrightnessMatrix(0.03)
+        block:
+            choice:
+                easeout 0.2 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.1 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+            choice:
+                easeout 0.5 matrixcolor HueMatrix(0)*BrightnessMatrix(0.0)
+        repeat
 image fire_sparks_example = CreateFlutterParticles(
     image=[
         Transform("dust2", matrixcolor=ColorizeMatrix("#ffcc26", "#ffa126")),
@@ -662,18 +798,63 @@ image fire_sparks_example = CreateFlutterParticles(
 
 image dust_example = CreateFlutterParticles(
     image=[
-        Transform("dust2", matrixcolor=ColorizeMatrix("#3d3729", "#ffa126")),
-        Transform("dust1", matrixcolor=ColorizeMatrix("#54524e", "#999999")),
-        Transform("dust2", matrixcolor=ColorizeMatrix("#3d3b3f", "#67453c")),
+        Transform("dust2", matrixcolor=ColorizeMatrix("#201c1405", "#100f131e"), alpha=0.6),
+        Transform("dust1", matrixcolor=ColorizeMatrix("#54524e17", "#1f1c1c17"), alpha=0.5),
+        Transform("dust2", matrixcolor=ColorizeMatrix("#3d3b3f30", "#67453c23"), alpha=0.4),
     ],
     amount=5, fast=True,
-    xspeed=(-70, 70), yspeed=(-100, -30),
-    yacceleration=(40, 100),
-    flutter_width=(40, 300),
+    
+    yacceleration=(20, 30),
+    flutter_width=(300, 64),
+    flutter_xtime=(2, 4),
+    damp_xflutter=-1.0,
+    origin_points=[(0, 390)],
+    xysize=(1400, 20),
+    velocity=(-5),
+    
+    
+    angle=(350),
+    
+)
+image dust_example2 = CreateFlutterParticles(
+    image=[
+        Transform("dust2", matrixcolor=ColorizeMatrix("#c9c7c2c3", "#cfcfd0da"), alpha=0.6),
+        Transform("dust1", matrixcolor=ColorizeMatrix("#bcbab62e", "#ccc7c7d0"), alpha=0.5),
+        Transform("dust2", matrixcolor=ColorizeMatrix("#3d3b3f30", "#c4c4c49e"), alpha=0.4),
+    ],
+    amount=5, fast=True,
+    
+    yacceleration=(40, 60),
+    flutter_width=(400, 60),
     flutter_xtime=(2, 4),
     damp_xflutter=-1.0,
     origin_points=[(300, 390)],
-    xysize=(600, 500),
+    xysize=(1000, 20),
+    velocity=(-10),
+    
+    
+    angle=(400),
+    
+)
+image dust_example3 = CreateFlutterParticles(
+    image=[
+        Transform("dust2", matrixcolor=ColorizeMatrix("#c8aa5fc3", "#e0f577da"), alpha=0.6),
+        Transform("dust1", matrixcolor=ColorizeMatrix("#e7a82a2e", "#dad686d0"), alpha=0.5),
+        Transform("dust2", matrixcolor=ColorizeMatrix("#f3d34430", "#bfe9429e"), alpha=0.4),
+    ],
+    amount=5, fast=True,
+    
+    yacceleration=(40, 60),
+    flutter_width=(400, 60),
+    flutter_xtime=(2, 4),
+    damp_xflutter=-1.0,
+    origin_points=[(300, 390)],
+    xysize=(1000, 20),
+    velocity=(-10),
+    
+    
+    angle=(400),
+    
 )
 image campfire_smoke_example = ImmersiveParticles(
     image=Transform("snow4", alpha=0.02, xzoom=0.3, yzoom=0.5, matrixcolor=BrightnessMatrix(-0.2)),

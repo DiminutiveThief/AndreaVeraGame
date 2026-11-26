@@ -46,8 +46,8 @@ define gui.insensitive_color = '#8888887f'
 
 ## Colors used for the portions of bars that are not filled in. These are not
 ## used directly, but are used when re-generating bar image files.
-define gui.muted_color = '#003d51'
-define gui.hover_muted_color = '#005b7a'
+define gui.muted_color = '#6c1c16'
+define gui.hover_muted_color = '#d46262'
 
 ## The colors used for dialogue and menu choice text.
 define gui.text_color = '#ffffff'
@@ -88,7 +88,7 @@ define gui.title_text_size = 75
 
 ## The images used for the main and game menus.
 define gui.main_menu_background = "gui/TitleScreen.png"
-define gui.game_menu_background = "gui/game_menu.png"
+define gui.game_menu_background = "gui/game_menu2.png"
 
 
 ## Dialogue ####################################################################

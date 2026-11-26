@@ -63,7 +63,8 @@ define config.has_voice = True
 ## game, until it is stopped or another file is played.
 
 define config.main_menu_music = "MenuTheme.mp3"
-define config.layers = [ 'master', 'transient', 'screens', 'overlay', 'vfx' ]
+define config.layers = [ 'master', 'sprites', 'transient',  'imagemap','screens','overlay'  ]
+
 
 ## Transitions #################################################################
 ##
@@ -84,12 +85,12 @@ define config.intra_transition = dissolve
 
 ## A transition that is used after a game has been loaded.
 
-define config.after_load_transition = None
+define config.after_load_transition = dissolve
 
 
 ## Used when entering the main menu after the game has ended.
 
-define config.end_game_transition = None
+define config.end_game_transition = dissolve
 
 
 ## A variable to set the transition used when the game starts does not exist.
@@ -150,7 +151,7 @@ define config.save_directory = "Coalescence-1747959019"
 ##
 ## The icon displayed on the taskbar or dock.
 
-define config.window_icon = "gui/window_icon.png"
+define config.window_icon = "gui/icon_coalesence.png"
 
 
 ## Build configuration #########################################################

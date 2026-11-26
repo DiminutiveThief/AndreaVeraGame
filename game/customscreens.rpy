@@ -413,6 +413,13 @@ screen combat_flour_examine():
             action [SetVariable("active", "False"),Jump("label_flour")]
 
 screen husks_living_map:
+    
+    layer 'imagemap'
+#add expression CreateFlutterParticles(kind="dust_example2",
+# xysize=(config.screen_width, 1920), amount=1000, particle_size=1000, origin_points=dict(x_min=0, x_max=1800, y_min=-0.1, y_max=3000),mask_borders=(0, 150)) with Dissolve(0.8):
+    #    yalign 0.5
+    #   crop (0.0, 0.0, 1.0, 1.0)
+    
     imagemap:
             ground "Background/livingroomhuskim.png"
             hover "Background/livingroomhuskimhl.png"
@@ -429,16 +436,21 @@ screen husks_living_map:
                     action Jump("weapons_2")
             
 screen husks_body_map:
-    imagemap:
-        ground "Background/huskdeath.png"
-        hover  "Background/huskdeathhl.png"
-        hotspot(840, 234, 89, 105):
-            action Jump("pills")
+    layer 'imagemap'
+    frame:
+        xoffset -5
+        yoffset -5
+        at night_filters(-0.01, "#c4a3daff")
+        imagemap:
+            ground "Background/huskdeath.png"
+            hover  "Background/huskdeathhl.png"
+            hotspot(840, 234, 89, 105):
+                action Jump("pills")
 
-        hotspot(5, 856, 468, 165):
-            action Jump("chains")
-        hotspot(655, 672, 104, 81):
-            action Jump("knife_hilt")
+            hotspot(5, 856, 468, 165):
+                action Jump("chains")
+            hotspot(655, 672, 104, 81):
+                action Jump("knife_hilt")
         
 
 ####### VARIABLES

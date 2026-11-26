@@ -14,6 +14,8 @@ transform andrea_car:
     xalign -0.1
     xzoom -1.0
     yalign 1.0
+transform night_filters(bright, tintColor):
+    matrixcolor BrightnessMatrix(bright) * TintMatrix(tintColor)
 
 transform night_filter:
     matrixcolor BrightnessMatrix(-0.1) * TintMatrix ("#7C8587")
@@ -32,10 +34,11 @@ define moving_out_left= MoveTransition(0.8, leave=offscreenleft)
 define moving_out_right= MoveTransition(0.8, leave=offscreenright)
 define moveinoutdissolve = ComposeTransition(Dissolve(0.7), before=moving_out_left, after=moving_out_right)
 transform sprite_jump:
-    # Moves up smoothly over 0.15 seconds
+   
     easein 0.15 yoffset -35  
-    # Falls back down smoothly over 0.15 seconds
+    
     easeout 0.15 yoffset 0  
+
 define blood_fade = ImageDissolve("images/VFX/blood_splatter_teset.png", 2, ramplen=12, timewarp=9)
 define blood_fade2 = ImageDissolve("images/VFX/blood_splatter_teset2.png", 4, ramplen=14, timewarp=9)
 define blood_fade3 = ImageDissolve("images/VFX/blood_splatter_teset3.png", 4, ramplen=16, timewarp=9)
@@ -58,3 +61,12 @@ transform wave:
     pause 0.3
 
     repeat 
+
+image santa_hat = "images/VFX/santahat.png"
+
+transform unblur(duration=6.0, start_blur=7.0):
+    blur start_blur
+    easein duration blur 0.0
+
+
+define camp_fire_effect = "glowing_campfire_example: yalign 1.0 yoffset -150 xanchor 0.0 xpos 270 crop (0.0, 0.0, 1.0, 1.0) xysize(800, 700) alpha 0.7"
