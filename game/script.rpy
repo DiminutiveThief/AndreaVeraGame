@@ -231,6 +231,9 @@ label start:
 
    
     label demo:
+        menu debug:
+            "Jump to content review (suicide and self harm)":
+                jump bedroom
         play sound  "WaterDripHotel.mp3" loop
 
         "..."
