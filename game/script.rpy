@@ -4790,16 +4790,40 @@ label wake_vera:
                     "Her narrowed eyes betray no anger, just the certainty that she's exactly where she needs to be."
                     "She clutches a spear in her right hand."
                     "There's no hesitation, no demand. Just the fluid movement of her arm and whistle of metal through the air."
+                    show vera angry
                     vl "{i}Move!{/i}"
                     "..."
                     "...."
-                    scene black
+
+
+            label chapter_two:
+                    "I'm moving before Vera finishes speaking."
+                    "The spear pierces into the dry wall where my head was a moment ago."
+                    #sfx thud
+                    show andrea scared
+                    ab "{i}What-{/i}who?"
+                    "As I scramble towards the stairs I still find it in me to demand an explanation."
+                    "Something red hot mingles with the current of fear frying my nerves."
+                    "One answer. Just one concise reason for anything that's happening."
+                    "They don't offer any relief, just a sharp flick of their hand."
+                    "Another blur of silver through the air. The spear cuts a war path through it."
+                    "Not towards us, no, it returns to its sender, who grips the handle tight."
+                    vl "Doesn't matter. "
+                    #insert FIGHT HERE
+                    #AFTER MATH OF FIGT
+                    "The moment 
+                    
+
+
+
+
+
+
+
+                    scene black with fade
                     "Thank you for playing chapter one of Coalesence!"
                     "We look forward to sharing more with you soon."
-                    #I would maybe add a black screen before the end card. Otherwise it just feels kinda weird to have it while you can see all the characters
-       
-        #"Vera's about to knock a third time - fist drawn back as if she's going to sucker punch the mahogany - before the door creaks open."
-        #creak
+                 
        
     return
 
